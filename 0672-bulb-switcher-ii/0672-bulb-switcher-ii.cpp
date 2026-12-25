@@ -20,10 +20,8 @@ public:
                 auto cur = q.front();
                 q.pop();
                 auto cur_1 = (cur ^ button_1);
-                if(s.find(cur_1) == s.end()) {
-                s.insert(cur_1);
-                    q.push(cur_1);
-                }
+                if(s.insert(cur_1).second) q.push(cur_1);
+                
                 auto cur_2 = (cur ^ button_2);
                 if(s.find(cur_2)== s.end()){
                     s.insert(cur_2);
