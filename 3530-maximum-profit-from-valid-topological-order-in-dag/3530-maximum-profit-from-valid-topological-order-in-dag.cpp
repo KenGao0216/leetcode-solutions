@@ -7,9 +7,9 @@ public:
             dp[0] = 0;
             for(int bitmask = 0; bitmask < (1<<n); ++bitmask){
                     if(dp[bitmask] == -1) continue;
+                    int pos = std::popcount((unsigned)bitmask) +1;
                     for(int i = 0; i<n; ++i){
                         if(!(bitmask & (1<<i)) && ((pre[i] & bitmask) == pre[i])) {
-                            int pos = std::popcount((unsigned)bitmask) +1;
                             dp[(bitmask | (1 << i))] = max(dp[(bitmask | (1 << i))], dp[bitmask] + pos * score[i]);
                         }
                     }
